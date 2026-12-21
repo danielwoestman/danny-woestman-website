@@ -1,72 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daniel Woestman</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #f2f2f2; /* Light gray base */
-        color: #111111;
-      }
-      h1, h2, h3, h4, .font-display {
-        font-family: 'Space Grotesk', sans-serif;
-      }
-      .font-serif {
-        font-family: 'Instrument Serif', serif;
-      }
-      
-      /* Marquee Animation */
-      @keyframes marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      .animate-marquee {
-        animation: marquee 30s linear infinite;
-      }
-      
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #000;
-        border-radius: 0px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #333;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Danny Woestman</title>
+<meta name="claude:search" content="A minimalist personal website for a school superintendent with a small avatar, a short greeting and pill tabs that show one section at a time: personal projects, consulting, a full resume and ways to connect. Project cards pair a description and a visit link with a screenshot, like a clean personal portfolio template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafafa,#111111);
+--card:light-dark(#ffffff,#1a1a1a);
+--ink:light-dark(#111111,#f2f2f2);
+--mute:light-dark(#6e6e6e,#9a9a9a);
+--line:light-dark(#ececec,#2a2a2a);
+--chip:light-dark(#f3f3f3,#242424);
+--acc:#f47a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+main{max-width:600px;margin:0 auto;padding:clamp(48px,9vw,96px) max(20px,env(safe-area-inset-left,0px)) 80px}
 
-      /* Utilities */
-      .text-outline {
-        -webkit-text-stroke: 1px currentColor;
-        color: transparent;
-      }
-    </style>
-  <script type="importmap">
+/* intro */
+.av{width:72px;height:72px;border-radius:16px;display:block;object-fit:cover;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.10)}
+h1{font-size:22px;font-weight:500;margin:26px 0 10px;line-height:1.3}
+.tag{font-size:18px;font-weight:300;color:var(--mute);margin:0;line-height:1.5}
+.soc{display:flex;gap:6px;margin:22px 0 0 -8px}
+.soc a{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:var(--ink)}
+.soc a:hover{background:var(--chip)}
+.soc svg{width:18px;height:18px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin:56px 0 28px;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:14px;color:var(--mute);background:none;border:0;border-radius:999px;padding:0 14px;height:34px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:500}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+.panel-in{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel-in{animation:none}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:232px}
+.pc .txt{padding:24px 22px 24px 24px;display:flex;flex-direction:column;align-items:flex-start}
+.ic{width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.06);display:grid;place-items:center}
+.ic svg{width:17px;height:17px}
+.pc h3{font-size:17px;font-weight:500;margin:22px 0 8px}
+.pc p{margin:0 0 18px;font-size:14.5px;font-weight:300;color:var(--mute);line-height:1.6}
+.pill{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;margin-top:auto;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill svg{width:13px;height:13px}
+.shot{padding:20px 0 0;display:flex}
+.shot img,.shot .fake{width:100%;height:100%;min-height:212px;object-fit:cover;object-position:left top;border-top-left-radius:8px;border:1px solid var(--line);border-right:0;border-bottom:0;display:block}
+.fake{background:#14213d;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-weight:300}
+.fake small{font-size:12.5px;opacity:.75}
+.fake b{font-size:34px;font-weight:500;line-height:1.05}
+.fake .bars{display:flex;align-items:flex-end;gap:5px;height:70px;margin-bottom:auto}
+.fake .bars i{flex:1;background:#f47a1f;border-radius:3px 3px 0 0;opacity:.9}
+@media(max-width:560px){.pc{grid-template-columns:minmax(0,1fr)}.shot{padding:0 0 0 24px;height:210px}}
+
+/* generic sections */
+.sec{padding:22px 24px}
+.sec h3{font-size:15px;font-weight:500;margin:0 0 14px}
+.sec p{margin:0;font-weight:300;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.row:first-of-type{border-top:0;padding-top:0}
+.row .y{color:var(--mute);font-variant-numeric:tabular-nums;font-weight:300}
+.row .t{font-weight:500}
+.row .o{color:var(--mute);font-weight:300}
+.row ul{margin:8px 0 2px;padding-left:16px;color:var(--mute);font-weight:300;font-size:14px}
+.row li{margin:3px 0}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:0}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 4px}
+.stats div{background:var(--chip);border-radius:10px;padding:14px}
+.stats b{display:block;font-size:26px;font-weight:500;line-height:1.1}
+.stats span{display:block;font-size:13.5px;color:var(--mute);font-weight:300;margin-top:4px;line-height:1.4}
+.bl{margin:0;padding-left:16px;font-size:14.5px;font-weight:300;color:var(--mute)}
+.bl li{margin:6px 0}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svc div{background:var(--chip);border-radius:10px;padding:14px}
+.svc b{display:block;font-weight:500;font-size:14.5px}
+.svc span{display:block;font-size:13.5px;color:var(--mute);font-weight:300;margin-top:3px;line-height:1.45}
+@media(max-width:480px){.svc,.stats{grid-template-columns:minmax(0,1fr)}}
+.lk{display:flex;align-items:center;gap:14px;padding:16px 24px;border-top:1px solid var(--line);text-decoration:none}
+.lk:first-child{border-top:0}
+.lk:hover{background:var(--chip)}
+.lk .k{font-weight:500;font-size:15px}
+.lk .v{color:var(--mute);font-weight:300;font-size:14.5px;overflow-wrap:anywhere}
+.lk .go{margin-left:auto;color:var(--mute)}
+footer{margin-top:56px;font-size:13px;color:var(--mute);font-weight:300}
+</style>
+</head>
+<body>
+<main>
+  <img class="av" src="images/avatar.webp" alt="Pencil portrait of Danny Woestman" width="72" height="72">
+  <h1>Hey, I’m Danny Woestman.</h1>
+  <p class="tag">Superintendent of Warren Township High School District 121.<br>I build tools that make school boards and district work easier.</p>
+  <div class="soc">
+    <a href="mailto:hi@dannyw.ninja" aria-label="Email hi@dannyw.ninja" title="hi@dannyw.ninja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    <a href="https://student-centeredservices.org/" target="_blank" rel="noopener" aria-label="Student-Centered Services" title="Student-Centered Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></a>
+    <a href="#resume" data-go="resume" aria-label="Resume" title="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-projects" aria-controls="projects" aria-selected="true">Personal projects</button>
+    <button role="tab" id="t-consulting" aria-controls="consulting" aria-selected="false">Consulting</button>
+    <button role="tab" id="t-resume" aria-controls="resume" aria-selected="false">Resume</button>
+    <button role="tab" id="t-connect" aria-controls="connect" aria-selected="false">Connect</button>
+  </div>
+
+  <section role="tabpanel" id="projects" aria-labelledby="t-projects"></section>
+
+  <section role="tabpanel" id="consulting" aria-labelledby="t-consulting" hidden>
+    <article class="card pc">
+      <div class="txt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></div>
+        <h3>Student-Centered Services</h3>
+        <p>I consult with Illinois school districts through Student-Centered Services, a team of experienced superintendents and district leaders who support boards and administrators.</p>
+        <a class="pill" href="https://student-centeredservices.org/" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="shot"><div class="fake" style="background:#1f3a5f"><small>Executive and leadership solutions</small><b>Guiding district leadership at every step</b></div></div>
+    </article>
+    <div class="card sec">
+      <h3>How I can help your district</h3>
+      <div class="svc">
+        <div><b>Executive searches</b><span>Helping boards find and hire the right district leader.</span></div>
+        <div><b>Strategic planning</b><span>Setting direction and building alignment for the years ahead.</span></div>
+        <div><b>Executive coaching</b><span>Mentoring district leaders through real challenges and growth.</span></div>
+        <div><b>Pre-referendum coaching</b><span>From needs assessment to team alignment before a referendum.</span></div>
+        <div><b>Financial consulting</b><span>Budgeting, forecasting and aligning resources.</span></div>
+        <div><b>Specialized services</b><span>Custom support for a district’s particular needs.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="resume" aria-labelledby="t-resume" hidden>
+    <div class="card sec">
+      <h3>Experience</h3>
+      <div id="jobs"></div>
+    </div>
+    <div class="card sec">
+      <h3>Education</h3>
+      <div id="edu"></div>
+    </div>
+    <div class="card sec">
+      <h3>Awards</h3>
+      <div id="awards"></div>
+    </div>
+    <div class="card sec">
+      <h3>Speaking</h3>
+      <div id="talks"></div>
+    </div>
+    <div class="card sec">
+      <h3>Boards and community service</h3>
+      <div id="boards"></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="connect" aria-labelledby="t-connect" hidden>
+    <div class="card">
+      <a class="lk" href="mailto:hi@dannyw.ninja"><span><span class="k">Personal</span><br><span class="v">hi@dannyw.ninja</span></span><span class="go">→</span></a>
+      <a class="lk" href="mailto:dwoestman@wths.net"><span><span class="k">District</span><br><span class="v">dwoestman@wths.net</span></span><span class="go">→</span></a>
+      <a class="lk" href="mailto:dwoestman@student-centeredservices.org"><span><span class="k">Consulting</span><br><span class="v">dwoestman@student-centeredservices.org</span></span><span class="go">→</span></a>
+    </div>
+  </section>
+
+  <footer>© Dr. Danny Woestman</footer>
+</main>
+
+<script>
 {
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
-  }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const I={
+  agenda:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  bars:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'
+};
+const arrow='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const proj=[
+  {n:'BoardDrive Agenda',i:'agenda',img:'images/bd.webp',u:'https://boarddrive-agenda.vercel.app',d:'Board meeting agendas for school districts. Build and publish agendas, manage attachments and minutes, with AI summaries and a searchable policy library.'},
+  {n:'Board Minute Maker',i:'mic',img:'images/bmm.webp',u:'https://boardminutemaker.com',d:'Upload a board meeting recording and the agenda, and get editable minutes back as a Word document in about 20 to 30 minutes.'},
+  {n:'Newsletter Builder',i:'mail',img:'images/nl.webp',d:'An editor for district newsletters that exports straight to Outlook drafts and tracks opens and link clicks for each edition.'},
+  {n:'Ask the Fam',i:'heart',img:'images/fam.webp',d:'A mobile app for checking in with family every day. Everyone answers a daily question, reacts to answers, and can add questions of their own.'},
+  {n:'Enrollment Projections',i:'bars',fake:1,d:'Cohort-survival enrollment projections for Lake County school districts, built from public ISBE and Census data and validated against a professional demographer’s study.'},
+  {n:'District Data Comparison',i:'chart',img:'images/ddc.webp',u:'https://district-data-comparison.vercel.app',d:'Board-ready reports for any of 864 Illinois school districts, with state percentile rankings and comparisons against up to 10 peer districts.'},
+  {n:'School Logo Wordmarks',i:'pen',img:'images/logo.webp',u:'https://logos.wths.app/',d:'A logo creator that sets school and group names in the district’s brand lettering, starting with the Warren Blue Devils.'}
+];
+const fake='<div class="fake"><div class="bars"><i style="height:92%"></i><i style="height:86%"></i><i style="height:80%"></i><i style="height:74%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:76%"></i></div><small>Matches a demographer’s study within</small><b>about 1.5%</b><small>Lake County school districts</small></div>';
+document.getElementById('projects').innerHTML=proj.map(p=>`<article class="card pc"><div class="txt"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[p.i]}</svg></div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>${p.u?`<a class="pill" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site ${arrow}</a>`:''}</div><div class="shot">${p.fake?fake:`<img src="${p.img}" alt="Screenshot of ${esc(p.n)}" loading="lazy">`}</div></article>`).join('');
+
+const jobs=[
+  ['2022–now','Superintendent of Schools','Warren Township High School District 121 · 3,700 students'],
+  ['2016–2022','Superintendent of Schools','Belvidere Community Unit School District · 7,800 students',[
+    'Oversaw construction of the Advanced Technology Center for the local community.',
+    'Certified nationally as a Marzano Research Level 1 High Reliability K-12 district.',
+    'Built and opened an employee wellness clinic that brought insurance savings.',
+    'Moved ten schools, K-12, to a proficiency-based report card.',
+    'Consistently beat the state achievement gap for high school SAT results by 5%.',
+    'Negotiated contracts with four unions representing about 1,000 employees.'],`<div class="stats">     <div><b>3 years</b><span>National Great Place to Work certification, 2018–2020</span></div>     <div><b>+8%</b><span>Teacher retention, K-12, over five years</span></div>     <div><b>+7%</b><span>Graduates going straight to college</span></div>     <div><b>5%+</b><span>Higher graduation rate for minority subgroups</span></div>    </div>`],
+  ['2013–2016','Assistant Superintendent, Chief Quality Officer','Rockford Public Schools · 28,000 students',[
+    'Served on the superintendent’s cabinet supporting annual goals, the strategic plan and board priorities.',
+    'Evaluated certified district personnel, including principals.',
+    'Oversaw the gifted program, including Illinois’ #8 ranked elementary school and #1 ranked middle school.',
+    'Led the annual strategic plan update and built quarterly reporting on strategic indicators for every department.',
+    'Oversaw district charter schools and the charter renewal process.',
+    'Directed process improvement projects across HR, Finance, Operations and Schools.',
+    'Set up governing committees for district technology planning and project-portfolio management.',
+    'Worked with communications on weekly board updates, press releases and initiative rollouts.']],
+  ['2011–2012','Director of Accountability','Rockford Public Schools · 28,000 students',[
+    'Built predictive academic benchmarks from longitudinal data, preschool through graduation.',
+    'Implemented a wall-to-wall academy structure at the high schools with career pathway curriculum.',
+    'Led the first adoption of Professional Learning Communities across 43 buildings and 1,750+ teachers.',
+    'Used triangulated data to place 10,000+ students in new middle and high school course sequences.',
+    'Ran district testing in 43 buildings, including ACCESS, NAEP, ISAT and PSAE, and rolled out a new assessment manager.']],
+  ['2008–2011','Assistant Principal','Hononegah Community High School District · 2,200 students',[
+    'Supervised English, math, social studies and science teams through common curriculum and assessment.',
+    'Supervised Advanced Placement testing during record growth and Jay Mathews / Newsweek recognition.',
+    'Submitted mandated reports to the US Office for Civil Rights.',
+    'Led the emergency management and safety program, and served as district homeless liaison.',
+    'Served on the RtI committee with weekly data reviews for student placement.']],
+  ['2006–2008','English and ELL Teacher','Hononegah High School'],
+  ['2005–2006','English and ELL Teacher','Springville High School']
+];
+document.getElementById('jobs').innerHTML=jobs.map(([y,t,o,m,x])=>`<div class="row"><span class="y">${esc(y)}</span><div><div class="t">${esc(t)}</div><div class="o">${esc(o)}</div>${x||''}${m?`<ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+
+const rows=(id,a)=>document.getElementById(id).innerHTML=a.map(([y,t,o])=>`<div class="row"><span class="y">${esc(y)}</span><div><div>${t}</div>${o?`<div class="o">${esc(o)}</div>`:''}</div></div>`).join('');
+rows('edu',[
+  ['2014','<span class="t">Doctorate in Educational Leadership</span>','Northern Illinois University · Dissertation on destructive leader behaviors and educator workplace attitudes'],
+  ['2008','<span class="t">Master’s in Educational Leadership</span>','University of Cincinnati'],
+  ['2006','<span class="t">Bachelor’s in English Teaching</span>','Brigham Young University · Minor in English Language Learning'],
+  ['2013','<span class="t">Baldrige Performance Excellence training and examiner</span>','Illinois ILPEX'],
+  ['2010','<span class="t">AdvancED Quality Assurance Review team member</span>']
+]);
+rows('awards',[
+  ['2021','Superintendent of the Year, Kishwaukee Region, Illinois Principals Association'],
+  ['2021','Illinois 60 by 25 Network Leadership Community designation'],
+  ['2019','Spotlight District, IARSS Raising Student Achievement Conference'],
+  ['2017','Superintendent to Watch, National School Public Relations Association'],
+  ['2008','Excellent Early Career Educator, Illinois Those Who Excel'],
+  ['2006','Student Teacher of the Year, BYU English Department']
+]);
+rows('talks',[
+  ['2023','Illinois Association of School Administrators'],
+  ['2021','School Rubric, Lessons in Leadership'],
+  ['2019–2021','Carnegie Foundation, Innovation in Education'],
+  ['2018–2019','National What’s Right in Education Conference'],
+  ['2015–2019','Joint Annual IASB/IASA/IASBO Conference'],
+  ['2012, 2014','Illinois NSPRA keynote'],
+  ['2010–2013','IARSS Raising Student Achievement Conference'],
+  ['2011–2012','Administrative Academy, KIDS, LaSalle County ROE'],
+  ['2010','IPA Assistant Principals Conference']
+]);
+rows('boards',[
+  ['Recent','President, Lake County Superintendent Association'],
+  ['Now','Board member, Lake County Tech Campus'],
+  ['Now','Shift manager, Crystal Lake Food Pantry'],
+  ['Recent','Board member, Catalyst for Educational Change'],
+  ['Recent','Board member, Northern Illinois Food Bank'],
+  ['Recent','Board member, Belvidere Illinois Chamber of Commerce']
+]);
+
+const ids=['projects','consulting','resume','connect'];
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=(id,push)=>{
+  if(!ids.includes(id))id='projects';
+  tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+  ids.forEach(i=>{const p=document.getElementById(i);p.hidden=i!==id;if(i===id){p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in');}});
+  if(push&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+};
+tabs.forEach((t,n)=>{
+  t.addEventListener('click',()=>show(t.getAttribute('aria-controls'),1));
+  t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const nx=tabs[(n+d+tabs.length)%tabs.length];nx.focus();nx.click();}});
+});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.go,1);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 }
 </script>
-</head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+</body>
 </html>
