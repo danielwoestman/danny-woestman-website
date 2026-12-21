@@ -1,20 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Danny Woestman — personal website
 
-# Run and deploy your AI Studio app
+A static one-page site: `index.html` plus images in `images/`. There is no build step.
 
-This contains everything you need to run your app locally.
+Every push to `main` deploys to production on Vercel, and every other branch or pull request gets a preview deployment.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1IphfhJJXVXHRsxcigIc1h-FsOA8Njqm_
+## Editing
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Project cards, jobs, awards, speaking and boards are arrays near the bottom of `index.html`.
+- Card preview images live in `images/` at 600×500 (WebP). The avatar is `images/avatar.webp`.
